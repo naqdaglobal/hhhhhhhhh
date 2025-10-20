@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { insertTransactionSchema, type Category } from "@shared/schema";
+import { CategoryIcon } from "@/components/category-icon";
 import {
   Dialog,
   DialogContent,
@@ -185,7 +186,14 @@ export function TransactionDialog({
                             key={category.id}
                             value={category.id}
                           >
-                            {category.icon} {category.name}
+                            <div className="flex items-center gap-2">
+                              <CategoryIcon
+                                iconName={category.icon}
+                                className="h-4 w-4"
+                                style={{ color: category.color }}
+                              />
+                              {category.name}
+                            </div>
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -240,7 +248,7 @@ export function TransactionDialog({
                 variant="outline"
                 onClick={() => onOpenChange(false)}
                 className="flex-1"
-                data-testid="button-cancel"
+                data-testid="button-cancel-transaction"
               >
                 Cancel
               </Button>

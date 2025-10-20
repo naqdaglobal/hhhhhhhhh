@@ -3,7 +3,6 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { type Category, type Transaction } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -40,6 +39,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { iconRegistry, availableIcons } from "@/lib/icon-registry";
 
 const formSchema = insertCategorySchema;
 type FormValues = z.infer<typeof formSchema>;
@@ -47,11 +47,6 @@ type FormValues = z.infer<typeof formSchema>;
 const categoryColors = [
   "#3b82f6", "#ef4444", "#10b981", "#f59e0b", "#8b5cf6",
   "#ec4899", "#14b8a6", "#f97316", "#06b6d4", "#84cc16",
-];
-
-const categoryIcons = [
-  "🏠", "🍔", "🚗", "💊", "🎮", "📱", "👕", "✈️", "🎓", "💼",
-  "🎬", "🏋️", "🛒", "⚡", "💰", "🎁", "🍕", "☕", "🚌", "📚",
 ];
 
 export default function Categories() {
@@ -75,7 +70,7 @@ export default function Categories() {
       name: "",
       type: "expense",
       color: categoryColors[0],
-      icon: categoryIcons[0],
+      icon: availableIcons[0].name,
     },
   });
 
@@ -128,6 +123,12 @@ export default function Categories() {
   const incomeCategories = categories.filter((cat) => cat.type === "income");
   const expenseCategories = categories.filter((cat) => cat.type === "expense");
 
+  const renderCategoryIcon = (iconName: string, color: string) => {
+    const IconComponent = iconRegistry[iconName];
+    if (!IconComponent) return null;
+    return <IconComponent className="h-6 w-6" style={{ color }} />;
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -168,10 +169,10 @@ export default function Categories() {
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3">
                       <div
-                        className="text-3xl w-12 h-12 flex items-center justify-center rounded-md"
+                        className="w-12 h-12 flex items-center justify-center rounded-md"
                         style={{ backgroundColor: `${category.color}20` }}
                       >
-                        {category.icon}
+                        {renderCategoryIcon(category.icon, category.color)}
                       </div>
                       <div>
                         <h3 className="font-semibold text-lg">{category.name}</h3>
@@ -218,10 +219,10 @@ export default function Categories() {
                   <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3">
                       <div
-                        className="text-3xl w-12 h-12 flex items-center justify-center rounded-md"
+                        className="w-12 h-12 flex items-center justify-center rounded-md"
                         style={{ backgroundColor: `${category.color}20` }}
                       >
-                        {category.icon}
+                        {renderCategoryIcon(category.icon, category.color)}
                       </div>
                       <div>
                         <h3 className="font-semibold text-lg">{category.name}</h3>
@@ -332,22 +333,29 @@ export default function Categories() {
                   <FormItem>
                     <FormLabel>Icon</FormLabel>
                     <FormControl>
-                      <div className="grid grid-cols-10 gap-2">
-                        {categoryIcons.map((icon) => (
-                          <button
-                            key={icon}
-                            type="button"
-                            onClick={() => field.onChange(icon)}
-                            className={`text-2xl p-2 rounded border-2 transition-all hover-elevate ${
-                              field.value === icon
-                                ? "border-primary bg-primary/10"
-                                : "border-transparent"
-                            }`}
-                            data-testid={`button-icon-${icon}`}
-                          >
-                            {icon}
-                          </button>
-                        ))}
+                      <div className="grid grid-cols-5 gap-2">
+                        {availableIcons.map((iconItem) => {
+                          const IconComponent = iconRegistry[iconItem.name];
+                          return (
+                            <button
+                              key={iconItem.name}
+                              type="button"
+                              onClick={() => field.onChange(iconItem.name)}
+                              className={`p-3 rounded border-2 transition-all hover-elevate flex flex-col items-center gap-1 ${
+                                field.value === iconItem.name
+                                  ? "border-primary bg-primary/10"
+                                  : "border-transparent"
+                              }`}
+                              data-testid={`button-icon-${iconItem.name}`}
+                              title={iconItem.label}
+                            >
+                              <IconComponent className="h-6 w-6" />
+                              <span className="text-xs text-muted-foreground">
+                                {iconItem.label}
+                              </span>
+                            </button>
+                          );
+                        })}
                       </div>
                     </FormControl>
                     <FormMessage />
@@ -390,7 +398,7 @@ export default function Categories() {
                   variant="outline"
                   onClick={() => setDialogOpen(false)}
                   className="flex-1"
-                  data-testid="button-cancel"
+                  data-testid="button-cancel-category"
                 >
                   Cancel
                 </Button>
@@ -421,7 +429,7 @@ export default function Categories() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel data-testid="button-cancel-delete">Cancel</AlertDialogCancel>
+            <AlertDialogCancel data-testid="button-cancel-delete-category">Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 if (deleteId) {
@@ -430,7 +438,7 @@ export default function Categories() {
                 }
               }}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-              data-testid="button-confirm-delete"
+              data-testid="button-confirm-delete-category"
             >
               Delete
             </AlertDialogAction>

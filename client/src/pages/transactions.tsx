@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { type Transaction, type Category } from "@shared/schema";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { CategoryIcon } from "@/components/category-icon";
 import {
   Select,
   SelectContent,
@@ -153,7 +154,14 @@ export default function Transactions() {
               <SelectItem value="all">All Categories</SelectItem>
               {categories.map((cat) => (
                 <SelectItem key={cat.id} value={cat.id}>
-                  {cat.icon} {cat.name}
+                  <div className="flex items-center gap-2">
+                    <CategoryIcon
+                      iconName={cat.icon}
+                      className="h-4 w-4"
+                      style={{ color: cat.color }}
+                    />
+                    {cat.name}
+                  </div>
                 </SelectItem>
               ))}
             </SelectContent>
@@ -204,7 +212,16 @@ export default function Transactions() {
                       </td>
                       <td className="py-4 px-4">
                         <div className="flex items-center gap-3">
-                          <span className="text-xl">{category?.icon || "💰"}</span>
+                          <div
+                            className="w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0"
+                            style={{ backgroundColor: `${category?.color || '#3b82f6'}20` }}
+                          >
+                            <CategoryIcon
+                              iconName={category?.icon || "DollarSign"}
+                              className="h-4 w-4"
+                              style={{ color: category?.color || '#3b82f6' }}
+                            />
+                          </div>
                           <span className="font-medium">
                             {transaction.description}
                           </span>
@@ -284,7 +301,7 @@ export default function Transactions() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel data-testid="button-cancel-delete">Cancel</AlertDialogCancel>
+            <AlertDialogCancel data-testid="button-cancel-delete-transaction">Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 if (deleteId) {
@@ -293,7 +310,7 @@ export default function Transactions() {
                 }
               }}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-              data-testid="button-confirm-delete"
+              data-testid="button-confirm-delete-transaction"
             >
               Delete
             </AlertDialogAction>

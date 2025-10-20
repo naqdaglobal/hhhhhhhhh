@@ -11,6 +11,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
+import { CategoryIcon } from "@/components/category-icon";
 import {
   BarChart,
   Bar,
@@ -269,7 +270,16 @@ export default function Dashboard() {
                   data-testid={`transaction-${transaction.id}`}
                 >
                   <div className="flex items-center gap-4">
-                    <div className="text-2xl">{category?.icon || "💰"}</div>
+                    <div
+                      className="w-10 h-10 rounded-md flex items-center justify-center"
+                      style={{ backgroundColor: `${category?.color || '#3b82f6'}20` }}
+                    >
+                      <CategoryIcon
+                        iconName={category?.icon || "DollarSign"}
+                        className="h-5 w-5"
+                        style={{ color: category?.color || '#3b82f6' }}
+                      />
+                    </div>
                     <div>
                       <p className="font-medium">{transaction.description}</p>
                       <p className="text-sm text-muted-foreground">

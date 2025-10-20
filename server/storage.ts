@@ -30,15 +30,15 @@ export class MemStorage implements IStorage {
 
   private initializeDefaultCategories() {
     const defaultCategories: InsertCategory[] = [
-      { name: "Salary", type: "income", color: "#10b981", icon: "💰" },
-      { name: "Freelance", type: "income", color: "#3b82f6", icon: "💼" },
-      { name: "Investment", type: "income", color: "#8b5cf6", icon: "📈" },
-      { name: "Groceries", type: "expense", color: "#ef4444", icon: "🛒" },
-      { name: "Transportation", type: "expense", color: "#f59e0b", icon: "🚗" },
-      { name: "Utilities", type: "expense", color: "#06b6d4", icon: "⚡" },
-      { name: "Entertainment", type: "expense", color: "#ec4899", icon: "🎬" },
-      { name: "Healthcare", type: "expense", color: "#14b8a6", icon: "💊" },
-      { name: "Dining", type: "expense", color: "#f97316", icon: "🍔" },
+      { name: "Salary", type: "income", color: "#10b981", icon: "DollarSign" },
+      { name: "Freelance", type: "income", color: "#3b82f6", icon: "Briefcase" },
+      { name: "Investment", type: "income", color: "#8b5cf6", icon: "TrendingUp" },
+      { name: "Groceries", type: "expense", color: "#ef4444", icon: "ShoppingCart" },
+      { name: "Transportation", type: "expense", color: "#f59e0b", icon: "Car" },
+      { name: "Utilities", type: "expense", color: "#06b6d4", icon: "Zap" },
+      { name: "Entertainment", type: "expense", color: "#ec4899", icon: "Film" },
+      { name: "Healthcare", type: "expense", color: "#14b8a6", icon: "Heart" },
+      { name: "Dining", type: "expense", color: "#f97316", icon: "Coffee" },
     ];
 
     defaultCategories.forEach((cat) => {
